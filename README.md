@@ -1,10 +1,10 @@
 # Real-Time Analytics Dashboard
 
-A production-style full-stack analytics dashboard that tracks live KPIs and trends through auto-updating charts. Built for portfolio and interview demonstrations.
+A production-style full-stack analytics dashboard that tracks live KPIs and trends through auto-updating charts.
 
-![Tech Stack](https://img.shields.io/badge/React-TypeScript-61DAFB?style=flat-square)
-![Tech Stack](https://img.shields.io/badge/FastAPI-Python-009688?style=flat-square)
-![Tech Stack](https://img.shields.io/badge/PostgreSQL-Database-336791?style=flat-square)
+[![Tech Stack](https://img.shields.io/badge/React-TypeScript-61DAFB?style=flat-square)](#tech-stack)
+[![Tech Stack](https://img.shields.io/badge/FastAPI-Python-009688?style=flat-square)](#tech-stack)
+[![Tech Stack](https://img.shields.io/badge/PostgreSQL-Database-336791?style=flat-square)](#tech-stack)
 
 ## Project Overview
 
@@ -12,12 +12,12 @@ This dashboard simulates a real-world analytics platform used by product and ope
 
 ## Tech Stack
 
-| Layer | Technologies |
-|-------|-------------|
-| **Frontend** | React, TypeScript, Vite, Tailwind CSS, Recharts, Axios |
-| **Backend** | Python, FastAPI, Pydantic, SQLAlchemy (async), asyncpg |
-| **Database** | PostgreSQL |
-| **Real-Time** | WebSockets (`/ws/metrics`) |
+| Layer         | Technologies                                           |
+| ------------- | ------------------------------------------------------ |
+| **Frontend**  | React, TypeScript, Vite, Tailwind CSS, Recharts, Axios |
+| **Backend**   | Python, FastAPI, Pydantic, SQLAlchemy (async), asyncpg |
+| **Database**  | PostgreSQL                                             |
+| **Real-Time** | WebSockets (`/ws/metrics`)                             |
 
 ## Features
 
@@ -62,13 +62,13 @@ This dashboard simulates a real-world analytics platform used by product and ope
 
 Tables in `database/schema.sql`:
 
-| Table | Purpose |
-|-------|---------|
-| `metrics` | Daily KPI aggregates (revenue, orders, users, conversion) |
-| `orders` | Individual order records |
-| `users_activity` | Point-in-time active user snapshots |
-| `traffic_sources` | Visit counts by marketing channel |
-| `activity_logs` | Recent events for the activity table |
+| Table             | Purpose                                                   |
+| ----------------- | --------------------------------------------------------- |
+| `metrics`         | Daily KPI aggregates (revenue, orders, users, conversion) |
+| `orders`          | Individual order records                                  |
+| `users_activity`  | Point-in-time active user snapshots                       |
+| `traffic_sources` | Visit counts by marketing channel                         |
+| `activity_logs`   | Recent events for the activity table                      |
 
 ## Project Structure
 
@@ -134,7 +134,7 @@ python -m app.seed
 uvicorn app.main:app --reload --port 8000
 ```
 
-API docs: [http://localhost:8000/docs](http://localhost:8000/docs)
+API docs: http://localhost:8000/docs
 
 ### 3. Seed PostgreSQL Data
 
@@ -153,39 +153,29 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173)
+Open http://localhost:5173
 
 ## API Endpoints
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/health` | Health check |
-| GET | `/api/metrics/summary` | KPI cards with change % |
-| GET | `/api/metrics/trends` | Time-series chart data |
-| GET | `/api/metrics/traffic-sources` | Pie chart data |
-| GET | `/api/metrics/recent-activity` | Activity log table |
-| GET | `/api/metrics/export` | CSV download |
-| WS | `/ws/metrics` | Live metric stream |
+| Method | Endpoint                       | Description             |
+| ------ | ------------------------------ | ----------------------- |
+| GET    | `/api/health`                  | Health check            |
+| GET    | `/api/metrics/summary`         | KPI cards with change %  |
+| GET    | `/api/metrics/trends`          | Time-series chart data  |
+| GET    | `/api/metrics/traffic-sources` | Pie chart data          |
+| GET    | `/api/metrics/recent-activity` | Activity log table      |
+| GET    | `/api/metrics/export`          | CSV download            |
+| WS     | `/ws/metrics`                  | Live metric stream      |
 
 **Query parameters:** `range=today|7d|30d|custom`, `start_date`, `end_date`
 
-## Resume Bullet Points
+## Design Notes
 
-Use these on your resume or LinkedIn:
-
-1. **Built a real-time analytics dashboard** using React, TypeScript, FastAPI, PostgreSQL, WebSockets, and Recharts to visualize live KPI trends and operational metrics.
-
-2. **Designed reusable dashboard components** with date filtering, CSV export, and auto-updating charts powered by WebSocket event streaming.
-
-3. **Developed FastAPI REST endpoints and PostgreSQL aggregation queries** to support real-time metric summaries, trend analysis, and recent activity tracking.
-
-## Interview Talking Points
-
-- **Why WebSockets?** Polling adds latency and server load; WebSockets push updates instantly for live dashboards.
-- **Why async SQLAlchemy?** FastAPI is async-native; async DB drivers prevent blocking the event loop under concurrent requests.
-- **Date range design** – Preset ranges map to SQL `WHERE date BETWEEN start AND end`; comparison periods enable KPI change percentages.
-- **Component architecture** – Presentational components (charts, cards) are separated from data hooks (`useDashboardData`, `useWebSocketMetrics`).
+- **WebSockets over polling** – Polling adds latency and unnecessary server load; WebSockets push updates instantly for a live dashboard feel.
+- **Async SQLAlchemy** – FastAPI is async-native, so async DB drivers keep the event loop from blocking under concurrent requests.
+- **Date range handling** – Preset ranges map to SQL `WHERE date BETWEEN start AND end` queries; comparison periods enable the KPI change-percentage calculations.
+- **Component architecture** – Presentational components (charts, cards) are kept separate from data-fetching hooks (`useDashboardData`, `useWebSocketMetrics`).
 
 ## License
 
-MIT – free to use for portfolio and learning.
+MIT
